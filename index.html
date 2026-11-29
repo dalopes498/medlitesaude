@@ -57,7 +57,7 @@ summary{cursor:pointer;font-family:Manrope,sans-serif;font-weight:600;font-size:
 summary::after{content:'+';color:#2a5c82;font-size:22px;line-height:1}
 details[open] summary::after{content:'–'}
 details p{margin-top:12px;color:#4a5d6c;line-height:1.65}
-@media(max-width:700px){.foto-chat{padding-bottom:0!important}.foto-chat img{width:100%!important}.foto-chat .chat{position:relative!important;right:auto!important;bottom:auto!important;width:auto!important;margin:-48px 14px 0}.sec{padding:60px 0}h1{font-size:34px!important}.btn{width:100%}}
+@media(max-width:700px){.foto-chat{min-height:0!important}.foto-chat img{width:100%!important;height:300px!important}.foto-chat .chat{position:relative!important;right:auto!important;top:auto!important;width:auto!important;margin:-48px 14px 0}.sec{padding:60px 0}h1{font-size:34px!important}.btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}}
 </style>
 </head>
@@ -111,20 +111,23 @@ details p{margin-top:12px;color:#4a5d6c;line-height:1.65}
 <div class="row" style="margin-top: 64px">
 <div>
 <span class="step">Antes da consulta</span>
-<h3 style="font-size: 26px; line-height: 1.25">A confirmação acontece sozinha.</h3>
-<p class="lead" style="margin-top: 14px">O MedLite envia a confirmação pelo WhatsApp do consultório e atualiza a agenda com a resposta do paciente. Sua equipe não precisa ligar um por um, e os horários vagos aparecem a tempo de serem preenchidos.</p>
+<h3 style="font-size: 26px; line-height: 1.25">O paciente agenda e confirma pelo WhatsApp.</h3>
+<p class="lead" style="margin-top: 14px">Uma secretária virtual atende no WhatsApp do consultório, mostra os horários livres e marca a consulta na agenda. Na véspera, o MedLite pede a confirmação e atualiza a agenda com a resposta. Sua equipe não precisa ligar um por um.</p>
 <ul class="list">
-<li>Confirmação e lembrete automáticos pelo WhatsApp</li>
+<li>Secretária virtual que agenda pelo WhatsApp</li>
+<li>Confirmação e lembrete automáticos</li>
 <li>Link de agendamento online, disponível 24 horas</li>
 <li>Agenda por dia, semana ou mês, com encaixes</li>
 </ul>
 </div>
-<div class="foto-chat" style="position: relative; padding-bottom: 40px">
-<img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.1.0&amp;fm=jpg&amp;q=78&amp;fit=max&amp;w=1000" alt="Médico usando o celular" style="width: 88%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; display: block">
-<div class="chat" aria-label="Exemplo de confirmação pelo WhatsApp" style="position: absolute; right: 0; bottom: 0; width: 300px; font-size: 14px; padding: 16px; box-shadow: 0 20px 40px -12px rgba(20,50,74,.3)">
-<div class="in">Olá, Marcelo! Sua consulta é amanhã, às 10h. Responda <b>1</b> para confirmar ou <b>2</b> para remarcar.<small>18:02</small></div>
-<div class="out">1<small>18:05</small></div>
-<div class="in">Consulta confirmada. Até amanhã!<small>18:05</small></div>
+<div class="foto-chat" style="position: relative; min-height: 660px">
+<img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.1.0&amp;fm=jpg&amp;q=78&amp;fit=max&amp;w=1000" alt="Médico usando o celular" style="width: 62%; height: 460px; object-fit: cover; object-position: 55% center; border-radius: 16px; display: block">
+<div class="chat" aria-label="Exemplo de agendamento pelo WhatsApp com a secretária virtual" style="position: absolute; right: 0; top: 56px; width: 330px; font-size: 14px; padding: 16px; box-shadow: 0 20px 40px -12px rgba(20,50,74,.3)">
+<div class="in">Olá, seja bem-vindo à Clínica Bem Viver! Sou a Paula e vou ajudar com seu agendamento. Qual especialidade você procura?<small>18:12</small></div>
+<div class="out">Clínico geral<small>18:13</small></div>
+<div class="in">Temos estes horários amanhã com a Dra. Helena Duarte: <b>08:00</b>, <b>08:45</b> ou <b>09:30</b>. Qual funciona melhor para você?<small>18:13</small></div>
+<div class="out">08:45<small>18:14</small></div>
+<div class="in">Pronto, consulta agendada para amanhã às 08:45. Na véspera envio a confirmação.<small>18:14</small></div>
 </div>
 </div>
 </div>
