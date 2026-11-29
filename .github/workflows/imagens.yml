@@ -1,0 +1,26 @@
+name: Baixar telas do Drive
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar e conferir
+        run: |
+          mkdir -p img
+          curl -sSL -o img/tela_agenda.jpg "https://drive.usercontent.google.com/download?id=1Ksr8-kOy790DQJlDkVvFTSjIewUpevzh&export=download"
+          curl -sSL -o img/tela_paciente.jpg "https://drive.usercontent.google.com/download?id=1sgC3chlCXsOGa7RByqXrg1qkVlEILaE1&export=download"
+          echo "539d0d584bb375bcaea5df474cde2b9e31be638913532b2f75c4de834ad72628  img/tela_agenda.jpg" > sums.txt
+          echo "5980c99d60a2e16bafde3f4ef10c4b9af9c2515cff806a8d4edbdee5b1ea6918  img/tela_paciente.jpg" >> sums.txt
+          sha256sum -c sums.txt
+          rm sums.txt
+      - name: Salvar no repositório
+        run: |
+          git config user.name "dalopes498"
+          git config user.email "dalopes498@users.noreply.github.com"
+          git add img
+          git commit -m "Telas do sistema para a landing" || echo "sem mudanças"
+          git push
